@@ -12,7 +12,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final String[] allowedOrigins;
 
-    public WebConfig(@Value("${app.cors.allowed-origins:http://localhost:4200,http://localhost:3000}") String origins) {
+    public WebConfig(@Value("${app.cors.allowed-origins:http://localhost:4200,http://localhost:3000,http://localhost:4220,http://localhost:4221,http://localhost:4222,http://localhost:4223,http://localhost:4224,http://localhost:4225,http://localhost:4226,http://localhost:4227}") String origins) {
         this.allowedOrigins = Arrays.stream(origins.split(","))
                 .map(String::trim)
                 .filter(origin -> !origin.isEmpty())
@@ -23,7 +23,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins(allowedOrigins)
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }
 }

@@ -14,7 +14,9 @@ CREATE TABLE assets (
 CREATE TABLE documents (
     firebase_key VARCHAR2(40) PRIMARY KEY,
     category VARCHAR2(100),
+    content_type VARCHAR2(255),
     description VARCHAR2(1000),
+    file_data BLOB,
     file_name VARCHAR2(255),
     file_url VARCHAR2(2048),
     title VARCHAR2(255)
